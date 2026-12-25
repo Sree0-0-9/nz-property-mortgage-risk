@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ee8b2837223d174c0703",
+  "position": {
+    "x": 650,
+    "y": 370,
+    "z": 3,
+    "width": 610,
+    "height": 330,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "market"
+                }
+              },
+              "queryRef": "Study.market",
+              "nativeQueryRef": "market"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "Study.scenario",
+              "nativeQueryRef": "scenario"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Payment share"
+                }
+              },
+              "queryRef": "Study.Payment share",
+              "nativeQueryRef": "Payment share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Negative equity NZD"
+                }
+              },
+              "queryRef": "Study.Negative equity NZD",
+              "nativeQueryRef": "Negative equity NZD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Above 40%"
+                }
+              },
+              "queryRef": "Study.Above 40%",
+              "nativeQueryRef": "Above 40%"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Loan to value"
+                }
+              },
+              "queryRef": "Study.Loan to value",
+              "nativeQueryRef": "Loan to value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Underwater loans"
+                }
+              },
+              "queryRef": "Study.Underwater loans",
+              "nativeQueryRef": "Underwater loans"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Both flags"
+                }
+              },
+              "queryRef": "Study.Both flags",
+              "nativeQueryRef": "Both flags"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

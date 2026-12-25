@@ -1,0 +1,15 @@
+DEFINE
+    MEASURE 'Study'[Payment share] = IF(HASONEVALUE('Study'[scenario]), DIVIDE(SUM('Study'[payments]) * 12, SUM('Study'[gross_income])))
+    MEASURE 'Study'[Negative equity NZD] = IF(HASONEVALUE('Study'[scenario]), SUM('Study'[shortfall]))
+    MEASURE 'Study'[Above 40%] = IF(HASONEVALUE('Study'[scenario]), DIVIDE(SUM('Study'[stretched]), SUM('Study'[loans])))
+    MEASURE 'Study'[Loan to value] = IF(HASONEVALUE('Study'[scenario]), DIVIDE(SUM('Study'[exposure]), SUM('Study'[security_value])))
+    MEASURE 'Study'[Underwater loans] = IF(HASONEVALUE('Study'[scenario]), SUM('Study'[underwater]))
+    MEASURE 'Study'[Both flags] = IF(HASONEVALUE('Study'[scenario]), SUM('Study'[both]))
+EVALUATE
+SUMMARIZECOLUMNS('Study'[market], 'Study'[scenario],
+    "Payment share", [Payment share],
+    "Negative equity NZD", [Negative equity NZD],
+    "Above 40%", [Above 40%],
+    "Loan to value", [Loan to value],
+    "Underwater loans", [Underwater loans],
+    "Both flags", [Both flags])

@@ -1,0 +1,137 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-NZ",
+    "tables": [
+      {
+        "name": "Study",
+        "columns": [
+          {
+            "name": "market",
+            "dataType": "string",
+            "sourceColumn": "market",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "scenario",
+            "dataType": "string",
+            "sourceColumn": "scenario",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "loans",
+            "dataType": "double",
+            "sourceColumn": "loans",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "exposure",
+            "dataType": "double",
+            "sourceColumn": "exposure",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payments",
+            "dataType": "double",
+            "sourceColumn": "payments",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross_income",
+            "dataType": "double",
+            "sourceColumn": "gross_income",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stretched",
+            "dataType": "double",
+            "sourceColumn": "stretched",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "underwater",
+            "dataType": "double",
+            "sourceColumn": "underwater",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "shortfall",
+            "dataType": "double",
+            "sourceColumn": "shortfall",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "both",
+            "dataType": "double",
+            "sourceColumn": "both",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "security_value",
+            "dataType": "double",
+            "sourceColumn": "security_value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "exposed_balance",
+            "dataType": "double",
+            "sourceColumn": "exposed_balance",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Payment share",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), DIVIDE(SUM('Study'[payments]) * 12, SUM('Study'[gross_income])))",
+            "formatString": "0.00%;(0.00%);0.00%"
+          },
+          {
+            "name": "Negative equity NZD",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), SUM('Study'[shortfall]))",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Above 40%",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), DIVIDE(SUM('Study'[stretched]), SUM('Study'[loans])))",
+            "formatString": "0.00%;(0.00%);0.00%"
+          },
+          {
+            "name": "Loan to value",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), DIVIDE(SUM('Study'[exposure]), SUM('Study'[security_value])))",
+            "formatString": "0.00%;(0.00%);0.00%"
+          },
+          {
+            "name": "Underwater loans",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), SUM('Study'[underwater]))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Both flags",
+            "expression": "IF(HASONEVALUE('Study'[scenario]), SUM('Study'[both]))",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Study",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Binary.Decompress(Binary.FromText(\"pZfPbuM2EMbvfYo8AEGQMyRn5timh/bSQ1G0x0Bx1NhYW15I9rb79h3Z8h9Jk0LrVYIgECjx44/ffBztqvZTfXDdqm6qdrN3233VdK7+9/O+O7a1+1x93dXNoXPv7b7rXjbNar+rXXdo68NqXb+5Y/NWt/9Uh7p13XrfHv6utlv3uj+sXVevju3m8PXlS7U91uc31m8vr9W2alb1Dz8eV5/0vzf3U9XVDkJwsSSiQJx8YTld7GKQkAU8JkAGSuwQMaSE6MPl0kHB6c/dneAAQ4j6Or572d2I2/TP+93rptGVfCgBJGIRHzGWjAXZgQihsPgiw+ViIgfZRcw6b/CZL0r6m5JzzCHrKvB0M6KDAjoBgKc8U/S70nxqN/9HZSbJogLpcSp/9nv2dNrM794amwss5fK8VhZqtmO7Wt+ZJUjqV0O3kY4gQUYvpQBkpmIJUjFTKDEDZRAu+uT55hjKSMDYLoYIzpSZPXAKkUOKlltUmupg4RzJA1619Zsm+mBAVi1Xb1HKLJh9iOeBMJY08csSTQaYjN8HZuqYx/fHQkNLyfx81M3ZNDejsA7niMFLPj+FLosWD/uQCXJOApYOntOADJGwn22gASMal5lHDjFmp9A7wkdGLV91v2UQTD0FwpIT+ygXEbriUBImwuRpKKWo2YNRSUTPwxxy1TK2xhIxVg3Twywmpnh4LywYuBTGL9Vusz3sm/vw0PVqpGUv4TyoOIpFsF+DkigMphAjUWOOEBgYPZ+TkcuIxHXySXDMBXBiiXqDSVcjRGZw4Kk6WHSVPlxRxP5IYK1WrW0tmvNgTV0C7rPZMw14bnKmobFAjxUa84N3MZBZYDy8JxYSWkrk1+ZL3a6q9n2jQq4OIWRGDRdf8kWM4giAWipFACOJKWaOQ7WnAIR3sXWPYzT9yCOGhEx65Eavf0HXhGZ0xJNFSiiFyafbTjkN3F65rj2dhyanlcKcUHyycYxNskSQwcRIj29hMrHJwxtjQQkLofxWb7txfuhDhRJ6HMZoPgUidWAm1oYsZftwM/yhmafWxvJBRzZMPUmP+fSMHCB5jb+SCthNKsVTqWg5R13dBcM5PUp/O0Qfh9O6aK1otpek4UoTMdPsWKDGgJHkURiz5Hh4NywctJTGH9WxrZr36s4XSftX0kX4gpfsE30ziNdsoyI52SVi+EJEz2PhftgZxWjEbfKxMwwBsTe0boaWaFKs0exIY5RTnx5Jf8FLvELSY1bxKh3OPl8Pe9DOsHDRjh5miib2WCTJ/HQwOtKlVKYWeXxjTCp9ySyj8le93W6adz3wnp71Y/jOK6ByQg7Fw3BokePe/eL1BE2YS8xm2RidqXqfCYg/6MamGsaWMXSIBnoir4FaKCsg0zHDl12ArKXmy80x+mWX9LAWDWQ/NPCx/9oTfVPf+w1sYKZrYpwlwqxu0bDNNwKauufxrTIJ6RG9kNB/\", BinaryEncoding.Base64), Compression.Deflate),",
+                "    Rows = Csv.Document(Raw, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"market\", type text}, {\"scenario\", type text}, {\"loans\", type number}, {\"exposure\", type number}, {\"payments\", type number}, {\"gross_income\", type number}, {\"stretched\", type number}, {\"underwater\", type number}, {\"shortfall\", type number}, {\"both\", type number}, {\"security_value\", type number}, {\"exposed_balance\", type number}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
