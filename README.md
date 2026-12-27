@@ -35,6 +35,10 @@ Compare the base and combined repayment burden across eight markets. The equity 
 
 The [standalone Power BI report](PowerBI/Mortgage_Risk.pbix) includes the data shown above. The script below rebuilds the simpler PBIP source project, not the standalone PBIX.
 
+## Data quality checks
+
+All 6,400 positions were checked by market, case and scenario. Recalculating repayments and collateral reproduced all 32 market and scenario totals. Base and Rate rise have no negative equity.
+
 ## Reproduce locally
 
 Use Python 3.12 in a fresh virtual environment in this folder. The build needs no network once dependencies are installed.
